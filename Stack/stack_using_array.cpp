@@ -2,6 +2,8 @@
 
 using namespace std;
 
+
+
 void push(int arr[], int size, int &top)
 {
     int item;
@@ -16,6 +18,7 @@ void push(int arr[], int size, int &top)
     {
         arr[++top] = item;
     }
+
 }
 void pop(int arr[], int &top)
 {
@@ -32,9 +35,10 @@ void pop(int arr[], int &top)
 }
 void display(int arr[], int &top)
 {
-    for (int i = top; i>0; i--)
+    cout<<"Display Stack: "<<endl;
+    for (int i = top; i>=0; i--)
     {
-        cout << arr[i] << " ";
+        cout << arr[i]<<endl;
     }
 }
 
@@ -48,7 +52,7 @@ int main()
     while (true)
     {
 
-        cout << "Select an option bellow:-" << endl;
+        cout << "\nSelect an option bellow:-" << endl;
         cout << "1. Push an Element in the stack" << endl;
         cout << "2. Delete an element from the stack" << endl;
         cout << "3. Display the elements of the stack" << endl;

@@ -2,57 +2,67 @@
 
 using namespace std;
 #define Max 5
-int queue[Max] , f= -1, r = -1;
+int que[Max] , f= -1, r = -1;
 
-int isFull(){
+
+void display();
+
+void isFull(){
+    if(f==0 && r == Max -1){
+        cout<<"\n!!!!Queue overflow............"<<endl;
+    }
 
 }
-int isEmpty(){
+
+
+void isEmpty(){
+    if(f==-1 && r== -1){
+        cout<<"Queue is Empty!!"<<endl;
+    }
 
 }
-int enqueue(){
+
+void enqueue(){
     int item;
     cout<<"Enter the value: ";
     cin>>item;
 
-    if(f==0 && r == Max -1){
-        cout<<"\n!!!!Queue overflow............"<<endl;
-    }
-    else if(r == -1){
+    isFull();
+    if(r == -1){
         f = 0;
         r=0;
-        queue[r] = item;
+        que[r] = item;
     }else{
         r++;
-        queue[r] = item;
+        que[r] = item;
     }
+
+    display();
 
 }
 
-int dequeue(){
-    if(f==-1 || f>r){
-        cout<<"\n!!!Queue Underflow.........."<<endl;
-
-    }else if(f==r){
-        cout<<"Deleting the element from front: "<<queue[f]<<endl;
+void dequeue(){
+    isEmpty();
+    if(f==r){
+        cout<<"Deleting the element from front: "<<que[f]<<endl;
         f=-1;r=-1;
     }else{
-        cout<<"Deleting the element from front: "<<queue[f++]<<endl;
+        cout<<"Deleting the element from front: "<<que[f++]<<endl;
 
     }
+
+    display();
 
 }
-int display(){
-    if(f==-1){
-        cout<<"Queue is Empty............."<<endl;
-    }else{
-        cout<<"Displaying Queue: ";
-        for(int i = f; i<=r; i++){
-            cout<<queue[i]<<" ";
-        }
 
+void display(){
+
+    isEmpty();
+    
+    cout<<"\nDisplaying Queue: ";
+    for(int i = f; i<=r; i++){
+        cout<<que[i]<<" ";
     }
-
     cout<<"\nFront: "<<f<< " Rear: "<<r<<endl;
 
 }

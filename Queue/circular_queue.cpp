@@ -2,9 +2,9 @@
 
 using namespace std;
 #define Max 5
-int queue[Max] , f= -1, r = -1;
+int que[Max] , f= -1, r = -1;
 
-int enqueue(){
+void enqueue(){
     int item;
     cout<<"Enter the value: ";
     cin>>item;
@@ -13,39 +13,39 @@ int enqueue(){
         
         f=0;
         r=0;
-        queue[r] = item;
+        que[r] = item;
     }else if((r+1)%Max == f){
-        cout<<"\nQueue ovflow"<<endl;
+        cout<<"\nQueue overflow"<<endl;
     }else{
         r = (r+1)%Max ;
-        queue[r] = item;
+        que[r] = item;
     }
 }
 
-int dequeue(){
+void dequeue(){
     if(f==-1 && r==-1){
         cout<<"\nQueue underflow...."<<endl;
     }else if(f == r){
-        cout<<"Deleting the element: "<<queue[f]<<endl;
-        queue[f] = 0;
+        cout<<"Deleting the element: "<<que[f]<<endl;
+        que[f] = 0;
         f = -1; r = -1;
     }else{
-        cout<<"Deleting the element: "<<queue[f]<<endl;
-        queue[f] = 0;
+        cout<<"Deleting the element: "<<que[f]<<endl;
+        que[f] = 0;
         f = (f+1)%Max;
     }
 }
-int display(){
+void display(){
     if(f==-1 && r==-1){
         cout<<"------Queue is Empty------"<<endl;
     }else{
         cout<<"The elements in Queue: ";
         for (int i = f; i <= r; i++)
         {
-            if(queue[f]==0){
+            if(que[f]==0){
             cout<<" - |";
             }else{
-            cout<<" | "<<queue[i];
+            cout<<" | "<<que[i];
             }
         }
         

@@ -5,55 +5,58 @@ struct Node{
     int num;
     Node * next;
 
-}*front = NULL , *ptr, *rear, q;
+}*front = NULL , *ptr, *rear;
 
 
-
-int isFull(){
+void isFull(){
+    if(ptr == nullptr){
+        cout<<"Overflow Condition"<<endl;
+    }
 
 }
-int isEmpty(){
+
+void isEmpty(){
+    if(front == NULL){
+        cout<<"UnderFlow Condition!!!"<<endl;
+    }
 
 }
-int enqueue(){
+
+void enqueue(){
     int item;
     cout<<"Enter item: ";
     cin>>item;
 
     ptr = new Node();
-
-    if(ptr == nullptr){
-        cout<<"OverFlow Condition!!!"<<endl;
-    }
-    else{
-        if(front== nullptr){
-            front = ptr;
-            rear = ptr;
-        }else{
-            rear->next = ptr;
-            rear = ptr;
-        }
-        ptr->num = item;
-        ptr->next = NULL;
-    }
-
-}
-
-int dequeue(){
-    if(front==NULL){
-        cout<<"UnderFlow Condition!!!"<<endl;
-
+    
+    isFull();
+    
+    if(front== nullptr){
+        front = ptr;
+        rear = ptr;
     }else{
-        cout<<"Deleting the front value: "<<front->num;
-        front = front->next;
+        rear->next = ptr;
+        rear = ptr;
     }
+    ptr->num = item;
+    ptr->next = NULL;
+    
 
 }
-int display(){
+
+void dequeue(){
+    isEmpty();
+    
+    cout<<"Deleting the front value: "<<front->num;
+    front = front->next;
+
+}
+
+
+void display(){
     ptr = front;
     if(ptr==NULL){
-        cout<<"Queue is Empty: "<<endl;
-
+        isEmpty();
     }else{
         while (ptr!= NULL)
         {

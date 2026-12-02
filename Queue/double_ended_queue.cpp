@@ -6,7 +6,7 @@ using namespace std;
 #define STUDENT_NAME "Ahetesham Qureshi"
 
 #define Max 5
-int queue[Max] , f= -1, r = -1;
+int que[Max] , f= -1, r = -1;
 
 
 int isFull(){
@@ -46,7 +46,7 @@ int insertFront(){
     }
     else if (f== 0) f = Max - 1;
     else f--;
-    queue[f] = value;
+    que[f] = value;
     cout<<"Inserted at front.";
 }
 
@@ -68,7 +68,7 @@ int insertRear(){
     }
     else if (r == Max - 1) f = 0;
     else r++;
-    queue[r] = value;
+    que[r] = value;
     cout<<"Inserted at rear.";
 }
 
@@ -77,7 +77,7 @@ int deleteFront(){
     cout<<"Roll: "<< ROLL<< " Name: "<<STUDENT_NAME<<endl;
 
     if (isEmpty()) { cout<<"Queue is empty."<<endl; }
-    cout<<"Deleted:  "<<queue[f]<<endl;
+    cout<<"Deleted:  "<<que[f]<<endl;
     if (f == r) f = r = -1;
     else if (f == Max - 1) f = 0;
     else f++;
@@ -86,7 +86,7 @@ int deleteRear(){
 
     cout<<"Roll: "<< ROLL<< " Name: "<<STUDENT_NAME<<endl;
     if (isEmpty()) { cout<<"Deque is empty."<<endl; }
-    cout<<"Deleted:  "<<queue[r]<<endl;
+    cout<<"Deleted:  "<<que[r]<<endl;
     if (f == r) f = r = -1;
     else if (r == 0) r = Max - 1;
     else r--;
@@ -101,7 +101,7 @@ void getFront(){
     
     cout<<"Roll: "<< ROLL<< "Name: "<<STUDENT_NAME<<endl;
     if (isEmpty()) cout<<"Queque is empty."; 
-    else cout<<"Front:"<< f << "Value: "<<queue[f]<<endl;
+    else cout<<"Front:"<< f << "Value: "<<que[f]<<endl;
 
 }
 void getRear(){
@@ -111,7 +111,7 @@ void getRear(){
     
     cout<<"Roll: "<< ROLL<< "Name: "<<STUDENT_NAME<<endl;
     if (isEmpty()) cout<<"Queque is empty."; 
-    else cout<<"Rear:"<< r << "Value: "<<queue[r]<<endl;
+    else cout<<"Rear:"<< r << "Value: "<<que[r]<<endl;
 }
 
 
@@ -127,7 +127,7 @@ int display(){
     }else{
         cout<<"Displaying Queue: ";
         for (int i = f; ; i = (i + 1) % Max) {
-        printf("%d ", queue[i]);
+        printf("%d ", que[i]);
         if (i == r) break;
     }
 
