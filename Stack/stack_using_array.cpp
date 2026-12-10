@@ -17,6 +17,7 @@ void push(int arr[], int size, int &top)
     else
     {
         arr[++top] = item;
+        cout<<"Value inserted successfully: "<<item<<endl;
     }
 
 }
@@ -33,6 +34,16 @@ void pop(int arr[], int &top)
         top--;
     }
 }
+
+void peek(int arr[] , int &top){
+    if(top == -1){
+        cout<<"Stack Underflow!! "<<endl;
+    }else{
+        cout<<"The peek value in the stack is: "<<arr[top]<<endl;
+    }
+
+
+}
 void display(int arr[], int &top)
 {
     cout<<"Display Stack: "<<endl;
@@ -46,7 +57,7 @@ int main()
 {
     int size = 5;
     int top = -1;
-    int arr[5];
+    int arr[5] = {0};
     int choice;
 
     while (true)
@@ -56,7 +67,8 @@ int main()
         cout << "1. Push an Element in the stack" << endl;
         cout << "2. Delete an element from the stack" << endl;
         cout << "3. Display the elements of the stack" << endl;
-        cout << "4. Exit" << endl;
+        cout << "4. Display peek value" << endl;
+        cout << "5. Exit the program"<<endl;
 
         cout << "\nEnter Your choice: ";
         cin >> choice;
@@ -73,6 +85,9 @@ int main()
             display(arr, top);
             break;
         case 4:
+            peek(arr, top);
+            break;
+        case 5:
             exit(0);
             return 0;
 
